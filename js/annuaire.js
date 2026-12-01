@@ -21,7 +21,6 @@ allStudents = (data || []).sort((a, b) =>
         { sensitivity: "base" }
     )
 );
-
 function afficherMessage(message, type = "info") {
     if (!directoryMessage) return;
 
