@@ -41,7 +41,7 @@ function afficherEtudiants(students) {
         return;
     }
 
-    students.forEach(student => {
+    students.forEach((student, index) => {
         const card = document.createElement("article");
         card.className = "student-card";
 
@@ -57,7 +57,7 @@ function afficherEtudiants(students) {
         info.className = "student-info";
 
         const name = document.createElement("h3");
-        name.textContent = `${student.prenom || ""} ${student.nom || ""}`;
+        name.textContent = `${index + 1}. ${student.prenom || ""} ${student.nom || ""}`;
 
         const island = document.createElement("p");
         island.textContent = `Île : ${student.ile || "Non renseignée"}`;
