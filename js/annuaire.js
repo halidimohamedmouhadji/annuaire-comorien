@@ -14,7 +14,11 @@ const searchName = document.getElementById("searchName");
 const filterIsland = document.getElementById("filterIsland");
 const filterField = document.getElementById("filterField");
 
-let allStudents = [];
+allStudents = (data || []).sort((a, b) =>
+    (a.nom || "").localeCompare(b.nom || "", "fr", {
+        sensitivity: "base"
+    })
+);
 
 function afficherMessage(message, type = "info") {
     if (!directoryMessage) return;
