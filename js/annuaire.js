@@ -15,9 +15,11 @@ const filterIsland = document.getElementById("filterIsland");
 const filterField = document.getElementById("filterField");
 
 allStudents = (data || []).sort((a, b) =>
-    (a.nom || "").localeCompare(b.nom || "", "fr", {
-        sensitivity: "base"
-    })
+    `${a.prenom || ""} ${a.nom || ""}`.trim().localeCompare(
+        `${b.prenom || ""} ${b.nom || ""}`.trim(),
+        "fr",
+        { sensitivity: "base" }
+    )
 );
 
 function afficherMessage(message, type = "info") {
