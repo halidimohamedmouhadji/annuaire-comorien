@@ -172,10 +172,10 @@ function afficherEtudiants(liste) {
         return;
     }
 
-    liste.forEach(etudiant => {
+    liste.forEach((etudiant, index) => {
         const ligne = document.createElement("tr");
 
-        ajouterCellule(ligne, etudiant.nom);
+        ajouterCellule(ligne, `${index + 1}. ${etudiant.nom || ""}`);
         ajouterCellule(ligne, etudiant.prenom);
         ajouterCellule(ligne, etudiant.ile);
         ajouterCellule(ligne, etudiant.ville);
@@ -262,12 +262,16 @@ async function chargerEtudiants() {
                 telephone,
                 date_inscription
             `)
-            .order("date_inscription", { ascending: false })
+            .order("nom", { ascending: true })
             .range(0, 999);
 
         if (error) throw error;
 
-        tousLesEtudiants = data || [];
+        tousLesEtudiants = (data || []).sort((a, b) =>
+            (a.nom || "").localeCompare(b.nom || "", "fr", {
+                sensitivity: "base"
+            })
+        );
 
         filtrerEtudiants();
 
